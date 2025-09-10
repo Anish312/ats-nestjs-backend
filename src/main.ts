@@ -5,7 +5,7 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   // ✅ Enable CORS
   app.enableCors({
-    origin: 'http://localhost:3000', // React app
+    origin: 'https://ats-frontend-gules.vercel.app', // React app
   });
   await app.listen(process.env.PORT ?? 4000);
 }
