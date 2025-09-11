@@ -1,23 +1,25 @@
-# Use official Node.js LTS version
+# Use Node LTS
 FROM node:18-alpine
 
-# Set working directory
 WORKDIR /app
 
-# Copy package.json and package-lock.json first
+# Copy package.json and package-lock.json
 COPY package*.json ./
 
-# Install only production dependencies
-RUN npm install --production
+# Install all dependencies (dev + prod) for building
+RUN npm install
 
-# Copy all project files
+# Copy source code
 COPY . .
 
-# Build the NestJS app
+# Build NestJS app
 RUN npm run build
 
-# Expose the port your NestJS app runs on
-EXPOSE 4000
+# Remove dev dependencies to reduce image size
+RUN npm prune --production
 
-# Start the app in production mode
-CMD ["npm", "run", "start:prod"]
+# Expose port
+EXPOSE 3000
+
+# Start the app
+CMD ["node", "dist/main.js"]
