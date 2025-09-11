@@ -64,7 +64,7 @@ export class ResumeService {
   try {
     // Call ATS microservice
     const { data } = await axios.post<AtsResponse>(
-      'https://ats-flask-backend.onrender.com/health/result',
+      'https://ats-flask-backend.onrender.com/result',
       payload,
     );
     // Convert file buffer -> Base64
