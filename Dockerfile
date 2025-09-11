@@ -19,7 +19,7 @@ RUN npm run build
 RUN npm prune --production
 
 # Expose port
-EXPOSE 3000
+EXPOSE 4000
 
 # Start the app
 CMD ["node", "dist/main.js"]
