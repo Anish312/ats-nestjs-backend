@@ -3,7 +3,7 @@ import axios from 'axios';
 
 @Injectable()
 export class FlaskService {
-  private flaskUrl = 'http://localhost:5000'; // Flask base URL
+  private flaskUrl = 'https://ats-flask-backend-1.onrender.com'; // Flask base URL
 
   async tokenize(text: string): Promise<string[]> {
     try {
