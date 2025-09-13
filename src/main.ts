@@ -3,14 +3,17 @@ import { AppModule } from './app.module';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
-  // ✅ Enable CORS
+
+  // ✅ Allow all for testing
   app.enableCors({
-    origin: [
-      'https://ats-frontend-gules.vercel.app',
-      'https://ats-flask-backend-1.onrender.com',
-    ],
+    origin: '*',
+    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
+    allowedHeaders: '*',
+      credentials: true,
+
   });
 
-  await app.listen(process.env.PORT ?? 4000);
+  await app.listen(4000);
 }
 bootstrap();
+ 
