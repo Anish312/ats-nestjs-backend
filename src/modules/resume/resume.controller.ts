@@ -26,6 +26,11 @@ export class ResumeController {
   async findAll() {
     return this.resumeService.findAll();
   }
+  @Get('ping')
+  async ping() {
+    return { message: 'OK' };
+  }
+
 
   @Get(':id')
   async findOne(@Param('id') id: string) {
